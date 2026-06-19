@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "智能场景翻译",
+  "version": "2.2.0",
+  "description": "基于浏览历史+场景识别的智能翻译插件，全程DeepSeek驱动",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/content-script.js",
+        "content/ui/translate-overlay.js"
+      ],
+      "css": ["content/ui/translate-overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "translate-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+T",
+        "mac": "Alt+Shift+T"
+      },
+      "description": "翻译当前页面（基于浏览历史推断身份）"
+    },
+    "toggle-privacy": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      },
+      "description": "切换隐私模式（开/关敏感站点屏蔽）"
+    }
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "智能场景翻译",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/ui/translate-overlay.css",
+        "lib/prompts/*.txt",
+        "lib/prompts/translation/*.txt",
+        "lib/prompt-loader.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

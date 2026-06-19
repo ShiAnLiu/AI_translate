@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+  <title>智能场景翻译 - 设置</title>
+</head>
+<body>
+  <div class="options-container">
+    <aside class="options-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-title">智能翻译</div>
+          <div class="sidebar-version">v2.2 · Settings</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="api">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          API Key 配置
+        </a>
+        <a href="#" class="nav-item" data-section="preferences">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          翻译偏好
+        </a>
+        <a href="#" class="nav-item" data-section="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          浏览历史
+        </a>
+        <a href="#" class="nav-item" data-section="privacy">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          隐私保护
+        </a>
+        <a href="#" class="nav-item" data-section="usage">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          用量与成本
+        </a>
+        <a href="#" class="nav-item" data-section="cache">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 13 16 13 14 16 10 16 8 13 2 13"/>
+            <path d="M5.47 5.19L2 13v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5l-3.47-7.81A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.81 1.19z"/>
+          </svg>
+          缓存管理
+        </a>
+        <a href="#" class="nav-item" data-section="about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          关于
+        </a>
+      </nav>
+    </aside>
+
+    <main class="options-main">
+      <section class="settings-section active" id="section-api">
+        <h2 class="section-title">DeepSeek API Key 配置</h2>
+        <p class="section-desc">配置 DeepSeek 的 API Key，全程使用一个厂商的模型。Key 仅存储在本地浏览器中。</p>
+
+        <div class="config-card">
+          <div class="config-card-header">
+            <div class="config-card-icon deepseek">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>DeepSeek Flash <span class="config-badge">场景识别 + 身份推断</span></h3>
+              <p>轻量快速，用于场景分类和浏览历史分析，$0.14/M tokens (输入)</p>
+            </div>
+          </div>
+          <div class="config-card-body">
+            <div class="input-group">
+              <label>API Key</label>
+              <div class="input-password">
+                <input type="password" id="deepseekFlashKey" placeholder="sk-...">
+                <button class="input-toggle" data-target="deepseekFlashKey">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>模型</label>
+              <input type="text" id="deepseekFlashModel" value="deepseek-v4-flash" placeholder="deepseek-v4-flash">
+            </div>
+            <button class="btn-test" data-provider="deepseekFlash">测试连接</button>
+            <span class="test-result" id="testDeepseekFlash"></span>
+          </div>
+        </div>
+
+        <div class="config-card">
+          <div class="config-card-header">
+            <div class="config-card-icon deepseek-pro">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>DeepSeek Pro <span class="config-badge primary">翻译执行</span></h3>
+              <p>高质量翻译，支持长文本和专业术语，$0.435/M tokens (输入)</p>
+            </div>
+          </div>
+          <div class="config-card-body">
+            <div class="input-group">
+              <label>API Key</label>
+              <div class="input-password">
+                <input type="password" id="deepseekProKey" placeholder="sk-...">
+                <button class="input-toggle" data-target="deepseekProKey">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>模型</label>
+              <input type="text" id="deepseekProModel" value="deepseek-v4-pro" placeholder="deepseek-v4-pro">
+            </div>
+            <button class="btn-test" data-provider="deepseekPro">测试连接</button>
+            <span class="test-result" id="testDeepseekPro"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" id="btnSaveAPI">保存 API 配置</button>
+          <span class="save-status" id="saveStatus"></span>
+        </div>
+      </section>
+
+      <section class="settings-section" id="section-preferences">
+        <h2 class="section-title">翻译偏好设置</h2>
+        <p class="section-desc">自定义翻译行为和显示偏好</p>
+
+        <div class="pref-group">
+          <label class="pref-label">目标语言</label>
+          <select class="pref-select" id="targetLanguage">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁体中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+
+        <div class="pref-group">
+          <label class="pref-label">显示模式</label>
+          <div class="pref-toggle-row">
+            <span>同时显示原文</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="showOriginal" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pref-group">
+          <label class="pref-label">翻译缓存</label>
+          <div class="pref-toggle-row">
+            <span>启用翻译缓存</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="enableCache" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="pref-hint" id="cacheDaysHint">
+            相同内容的翻译结果缓存 <input type="number" id="cacheDays" value="7" min="1" max="30" style="width:50px;"> 天
+          </div>
+        </div>
+
+        <div class="pref-group">
+          <label class="pref-label">浏览历史</label>
+          <div class="pref-toggle-row">
+            <span>自动记录浏览的网页（用于身份推断）</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoRecordHistory" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="pref-hint">
+            插件在后台自动记录你访问的网页，Alt+Shift+T翻译时基于历史推断你的身份和偏好
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" id="btnSavePrefs">保存偏好设置</button>
+          <span class="save-status" id="prefSaveStatus"></span>
+        </div>
+      </section>
+
+      <section class="settings-section" id="section-history">
+        <h2 class="section-title">浏览历史</h2>
+        <p class="section-desc">插件在后台自动记录你浏览的网页，用于推断你的身份和翻译偏好</p>
+
+        <div class="cost-summary">
+          <div class="cost-card">
+            <div class="cost-card-value" id="historyCount">0</div>
+            <div class="cost-card-label">已记录页面</div>
+          </div>
+        </div>
+
+        <div class="cost-tip">
+          <span>💡 浏览历史仅存储在本地 IndexedDB 中。记录越多，AI 对你身份的推断越精准。</span>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save btn-danger" id="btnClearHistory">清除浏览历史</button>
+        </div>
+      </section>
+
+      <section class="settings-section" id="section-privacy">
+        <h2 class="section-title">隐私保护</h2>
+        <p class="section-desc">自动检测并屏蔽敏感站点，防止政府/军事/内网/银行等页面被记录</p>
+
+        <div class="pref-group">
+          <label class="pref-label">隐私屏蔽</label>
+          <div class="pref-toggle-row">
+            <span>启用隐私保护（敏感站点不采集任何数据）</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="privacyEnabled" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pref-group">
+          <label class="pref-label">自动检测</label>
+          <div class="pref-toggle-row">
+            <span>检测内网/私有IP地址 (10.x, 192.168.x, 172.16.x)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoDetectIntranet" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="pref-toggle-row" style="margin-top:10px;">
+            <span>检测政府/军事/教育机构域名 (.gov, .mil, .edu.cn)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoDetectGov" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="pref-toggle-row" style="margin-top:10px;">
+            <span>检测敏感路径 (admin, oa, erp, sso等)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoDetectSensitivePath" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pref-group">
+          <label class="pref-label">自定义屏蔽规则</label>
+          <div class="pref-hint" style="margin-bottom:8px;">
+            每行一个正则表达式，匹配的域名或URL将被屏蔽。例如：<code>\.mycompany\.com</code> 或 <code>\.secret-project</code>
+          </div>
+          <textarea id="customPrivacyPatterns" rows="6"
+            style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'SF Mono','Fira Code',monospace;font-size:13px;resize:vertical;background:var(--bg-input);color:var(--text-primary);"
+            placeholder="\.mycompany\.com&#10;\.internal-system"></textarea>
+        </div>
+
+        <div class="pref-group">
+          <label class="pref-label">已屏蔽的敏感站点类型</label>
+          <div id="privacyCategories" style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px;"></div>
+        </div>
+
+        <div class="cost-summary" style="margin-top:16px;">
+          <div class="cost-card">
+            <div class="cost-card-value" id="privacyBlockedCount">0</div>
+            <div class="cost-card-label">累计屏蔽次数</div>
+          </div>
+        </div>
+
+        <div class="cost-tip">
+          <span>🔒 隐私屏蔽在扩展后台静默运行。敏感站点的 URL、标题、文本内容均不会被记录到本地 IndexedDB 中，也不会发送给任何 API。</span>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" id="btnSavePrivacy">保存隐私设置</button>
+          <button class="btn-save" id="btnResetBlockedCount" style="background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border);">重置计数</button>
+          <span class="save-status" id="privacySaveStatus"></span>
+        </div>
+      </section>
+
+      <section class="settings-section" id="section-usage">
+        <h2 class="section-title">用量与成本</h2>
+        <p class="section-desc">各层模型的调用量、Token 消耗和预估费用</p>
+
+        <div class="cost-summary">
+          <div class="cost-card">
+            <div class="cost-card-value" id="totalCalls">0</div>
+            <div class="cost-card-label">总调用次数</div>
+          </div>
+          <div class="cost-card">
+            <div class="cost-card-value" id="totalTokens">0</div>
+            <div class="cost-card-label">总 Token 消耗</div>
+          </div>
+          <div class="cost-card">
+            <div class="cost-card-value" id="estMonthlyCost">¥0</div>
+            <div class="cost-card-label">预估月费</div>
+          </div>
+        </div>
+
+        <div class="usage-table">
+          <div class="usage-table-header">
+            <span>模型</span>
+            <span>用途</span>
+            <span>调用次数</span>
+            <span>输入 Token</span>
+            <span>输出 Token</span>
+            <span>预估费用</span>
+          </div>
+          <div class="usage-row">
+            <span>
+              <span class="usage-model-badge ds-flash-badge">DeepSeek Flash</span>
+            </span>
+            <span>场景识别 + 身份推断</span>
+            <span id="rowFlashCalls">0</span>
+            <span id="rowFlashInput">0</span>
+            <span id="rowFlashOutput">0</span>
+            <span id="rowFlashCost">¥0</span>
+          </div>
+          <div class="usage-row">
+            <span>
+              <span class="usage-model-badge ds-pro-badge">DeepSeek Pro</span>
+            </span>
+            <span>翻译执行</span>
+            <span id="rowProCalls">0</span>
+            <span id="rowProInput">0</span>
+            <span id="rowProOutput">0</span>
+            <span id="rowProCost">¥0</span>
+          </div>
+        </div>
+
+        <div class="cost-tip">
+          <span>💡 提示：启用翻译缓存后，重复页面访问不产生 API 费用</span>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" id="btnResetUsage">重置用量统计</button>
+        </div>
+      </section>
+
+      <section class="settings-section" id="section-cache">
+        <h2 class="section-title">翻译缓存管理</h2>
+        <p class="section-desc">管理本地翻译缓存，减少重复 API 调用</p>
+
+        <div class="cache-stats">
+          <div class="cache-stat-item">
+            <div class="cache-stat-value" id="cacheCount">0</div>
+            <div class="cache-stat-label">缓存条目数</div>
+          </div>
+          <div class="cache-stat-item">
+            <div class="cache-stat-value" id="cacheSize">0 KB</div>
+            <div class="cache-stat-label">存储空间占用</div>
+          </div>
+          <div class="cache-stat-item">
+            <div class="cache-stat-value" id="cacheSavings">¥0</div>
+            <div class="cache-stat-label">预估节省费用</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save btn-danger" id="btnClearAllCache">清除全部翻译缓存</button>
+          <span class="save-status" id="cacheStatus"></span>
+        </div>
+      </section>
+
+      <section class="settings-section" id="section-about">
+        <h2 class="section-title">关于智能场景翻译</h2>
+        <div class="about-content">
+          <div class="about-version">v2.2.0</div>
+          <p>基于浏览历史 + 场景识别的智能翻译插件，全程 DeepSeek 驱动。</p>
+          <p>插件在后台默默记录你的浏览历史，按下 Alt+Shift+T 翻译时，AI 会基于你的历史推断身份和偏好，再结合页面场景进行精准翻译。</p>
+          <p><strong>内置隐私保护：</strong>自动检测并屏蔽政府/军事/内网/银行等敏感站点，确保敏感数据不外泄。</p>
+
+          <div class="about-arch">
+            <div class="arch-layer">
+              <div class="arch-layer-num">🔒</div>
+              <div>
+                <strong>隐私屏蔽</strong>
+                <p>自动检测敏感站点（政府/军事/内网/银行），敏感页面绝不记录</p>
+              </div>
+            </div>
+            <div class="arch-layer">
+              <div class="arch-layer-num">1</div>
+              <div>
+                <strong>浏览历史记录</strong>
+                <p>加密记录浏览的页面 URL、标题、文本摘要到本地 IndexedDB</p>
+              </div>
+            </div>
+            <div class="arch-layer">
+              <div class="arch-layer-num">2</div>
+              <div>
+                <strong>身份推断 + 场景识别</strong>
+                <p>DeepSeek Flash · 基于浏览历史推断21种用户画像 + 分类网页类型</p>
+              </div>
+            </div>
+            <div class="arch-layer">
+              <div class="arch-layer-num">3</div>
+              <div>
+                <strong>场景适配翻译</strong>
+                <p>DeepSeek Pro · 15种翻译风格 × 8大场景策略，精准翻译</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-footer">
+            <p>快捷键：<strong>Alt+Shift+T</strong> 翻译当前页面 · <strong>Alt+Shift+P</strong> 切换隐私模式</p>
+            <p>API Key 和浏览历史安全地存储在您的浏览器本地，不上传到任何云端服务。</p>
+            <p>基于 Manifest V3 构建 · <a href="#" id="openPopup">返回操作面板</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

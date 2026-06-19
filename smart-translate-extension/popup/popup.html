@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="popup-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="popup-brand">
+        <h1>智能场景翻译</h1>
+        <span class="popup-version">v2.2 · Alt+Shift+T 翻译 · Alt+Shift+P 隐私</span>
+      </div>
+    </header>
+
+    <div class="popup-privacy-card" id="privacyCard">
+      <div class="privacy-card-header">
+        <div class="privacy-card-icon" id="privacyCardIcon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="privacy-card-info">
+          <span class="privacy-card-title">隐私模式</span>
+          <span class="privacy-card-desc" id="privacyCardDesc">已关闭 · 正常记录浏览</span>
+        </div>
+        <label class="toggle-switch privacy-switch">
+          <input type="checkbox" id="privacyToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="privacy-card-hint" id="privacyCardHint">
+        <span>打开后自动跳过敏感页面，不采 集任何数据</span>
+        <span class="privacy-shortcut">Alt+Shift+P</span>
+      </div>
+    </div>
+
+    <div class="popup-status" id="statusSection">
+      <div class="popup-status-bar" id="statusBar">
+        <span class="popup-status-dot" id="statusDot"></span>
+        <span class="popup-status-text" id="statusText">就绪</span>
+      </div>
+    </div>
+
+    <div class="popup-api-key" id="apiKeySection">
+      <div class="popup-api-key-header">
+        <span class="popup-api-key-label">DeepSeek API Key</span>
+        <button class="popup-api-key-save" id="btnSaveApiKey">保存</button>
+      </div>
+      <div class="popup-api-key-input-wrap">
+        <input type="password" class="popup-api-key-input" id="apiKeyInput" placeholder="sk-..." maxlength="64">
+        <button class="popup-api-key-toggle" id="apiKeyToggle" title="显示/隐藏">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+      <span class="popup-api-key-hint" id="apiKeyHint">输入后点击保存，Key 仅存储在浏览器本地</span>
+    </div>
+
+    <div class="popup-actions">
+      <button class="popup-btn popup-btn-primary" id="btnTranslatePage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        翻译当前页面
+      </button>
+
+      <button class="popup-btn popup-btn-secondary" id="btnTranslateSelection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4-4v-2"/>
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+        </svg>
+        翻译选中文本
+      </button>
+
+      <button class="popup-btn popup-btn-secondary" id="btnDetectScene">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20V10"/>
+          <path d="M18 20V4"/>
+          <path d="M6 20v-4"/>
+        </svg>
+        识别场景类型
+      </button>
+    </div>
+
+    <div class="popup-scene-info" id="sceneInfo" style="display:none;">
+      <div class="popup-scene-header">
+        <span class="popup-scene-label">当前场景</span>
+        <span class="popup-scene-value" id="sceneValue">—</span>
+      </div>
+      <div class="popup-scene-bar">
+        <div class="popup-scene-progress" id="sceneProgress" style="width:0%;"></div>
+      </div>
+      <div class="popup-scene-meta" id="sceneMeta"></div>
+    </div>
+
+    <div class="popup-quick-stats">
+      <div class="popup-stat-item">
+        <span class="popup-stat-value" id="statHistoryCount">0</span>
+        <span class="popup-stat-label">历史记录</span>
+      </div>
+      <div class="popup-stat-item">
+        <span class="popup-stat-value" id="statTodayCalls">0</span>
+        <span class="popup-stat-label">API 调用</span>
+      </div>
+      <div class="popup-stat-item">
+        <span class="popup-stat-value" id="statCacheCount">0</span>
+        <span class="popup-stat-label">缓存条目</span>
+      </div>
+      <div class="popup-stat-item">
+        <span class="popup-stat-value" id="statEstCost">¥0</span>
+        <span class="popup-stat-label">预估月费</span>
+      </div>
+    </div>
+
+    <div class="popup-privacy-bar" id="privacyBar" style="display:none;">
+      <span id="privacyBarText"></span>
+    </div>
+
+    <div class="popup-footer">
+      <button class="popup-link-btn" id="btnSettings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        设置
+      </button>
+      <button class="popup-link-btn" id="btnClearCache">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+        清除缓存
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
