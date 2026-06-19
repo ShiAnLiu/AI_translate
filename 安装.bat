@@ -26,6 +26,6 @@ echo.
 start chrome "chrome://extensions"
 start "" "%~dp0smart-translate-extension\安装指南.html"
 
-echo   安装完成后，按 F1 翻译页面，按 F2 切换隐私模式。
+echo   安装完成后，按 Alt+Shift+T 翻译页面，按 Alt+Shift+P 切换隐私模式。
 echo.
 pause
